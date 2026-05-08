@@ -1,0 +1,103 @@
+# DAX Measures Documentation
+
+This document contains all DAX measures and calculations used in the Marketing Funnel & Conversion Performance Analysis Dashboard project developed using Power BI.
+
+ 1. Total Visitors
+
+
+Total Visitors = 
+CALCULATE(
+    COUNTROWS(d2c_marketing_fun),
+    d2c_marketing_fun[visited_website] = "Yes"
+)
+ 2. Viewed Product
+
+Viewed Product = 
+CALCULATE(
+    COUNTROWS(d2c_marketing_fun),
+    d2c_marketing_fun[viewed_product] = "Yes"
+)
+3. Added To Cart
+
+Added To Cart = 
+CALCULATE(
+    COUNTROWS(d2c_marketing_fun),
+    d2c_marketing_fun[added_to_cart] = "Yes"
+)
+ 4. Checkout Started
+
+Checkout Started = 
+CALCULATE(
+    COUNTROWS(d2c_marketing_fun),
+    d2c_marketing_fun[checkout_started] = "Yes"
+)
+5. Total Purchases
+
+Total Purchases = 
+CALCULATE(
+    COUNTROWS(d2c_marketing_fun),
+    d2c_marketing_fun[purchase_completed] = "Yes"
+)
+
+6. Total Revenue
+
+Total Revenue = 
+SUM(d2c_marketing_fun[revenue])
+
+7. Conversion Rate
+Conversion Rate = 
+DIVIDE([Total Purchases],[Total Visitors],0) * 100
+
+8. Funnel Value
+Funnel Value = 
+SWITCH(
+    SELECTEDVALUE(FunnelStages[Stage]),
+
+    "Visited Website", [Total Visitors],
+    "Viewed Product", [Viewed Product],
+    "Added To Cart", [Added To Cart],
+    "Checkout Started", [Checkout Started],
+    "Purchase Completed", [Total Purchases]
+)
+ 9. Target Conversion
+
+Target Conversion = 10
+ 10. Month Name
+
+Month Name = FORMAT(d2c_marketing_fun[month], "MMMM")
+
+11. Month Number
+
+Month Number = MONTH(d2c_marketing_fun[month])
+
+12. FunnelStages Table Values
+
+Visited Website
+Viewed Product
+Added To Cart
+Checkout Started
+Purchase Completed
+
+
+Purpose of These Measures
+
+These DAX measures were used to:
+
+* Calculate key business KPIs
+* Analyze customer funnel stages
+* Measure conversion performance
+* Track revenue trends
+* Build interactive dashboard visualizations
+* Generate business insights and recommendations
+
+
+
+Project
+
+Marketing Funnel & Conversion Performance Analysis Dashboard
+
+Tool Used
+
+Power BI
+
+
